@@ -4,6 +4,7 @@ Membersihkan data membuat data lebih mudah disimpan, dicari, dan digunakan kemba
 Ada beberapa jenis anomali data yang mungkin perlu dibersihkan saat melakukan proses pembersihan data. Beberapa di antaranya missing value, outlier, duplikat data dll
 
 **Missing Values (Nilai yang Hilang)**
+![image](https://images.app.goo.gl/i7LyKpR2TXNa9cq79)
 Data yang tidak lengkap atau tidak ada (NULL) perlu diidentifikasi dan diatasi. Hal ini dapat dilakukan dengan menghapus baris atau kolom yang memiliki nilai yang hilang, atau dengan mengisi nilai yang hilang dengan metode seperti rata-rata, median, atau interpolasi. 
 
 1. **Missing Completely at Random (MCAR)**:
