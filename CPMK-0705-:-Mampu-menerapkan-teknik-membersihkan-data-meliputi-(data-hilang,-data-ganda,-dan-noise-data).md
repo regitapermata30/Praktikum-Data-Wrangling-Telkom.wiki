@@ -1,1 +1,39 @@
-dcsd dfs df
+## 3.1 Cleaning Data 
+Membersihkan data membuat data lebih mudah disimpan, dicari, dan digunakan kembali. Misalnya menyimpan data dalam model yang tepat jauh lebih mudah setelah dibersihkan terlebih dahulu. Bayangkan jika memiliki data dengan kolom yang harus disimpan dalam format tertentu, misalnya tanggal, angka, atau alamat email. Dengan menstandardisasi data dan membersihkan atau menghapus catatan yang tidak sesuai, Anda dapat memastikan konsistensi data sehingga akan mempermudah pekerjaan dalam analisis data lebih lanjut
+
+Ada beberapa jenis anomali data yang mungkin perlu dibersihkan saat melakukan proses pembersihan data. Beberapa di antaranya missing value, outlier, duplikat data dll
+
+**Missing Values (Nilai yang Hilang)**
+Data yang tidak lengkap atau tidak ada (NULL) perlu diidentifikasi dan diatasi. Hal ini dapat dilakukan dengan menghapus baris atau kolom yang memiliki nilai yang hilang, atau dengan mengisi nilai yang hilang dengan metode seperti rata-rata, median, atau interpolasi. 
+
+1. **Missing Completely at Random (MCAR)**:
+   - Missing value yang tidak memiliki hubungan dengan nilai yang hilang atau dengan nilai yang ada dalam data.
+   - Kemunculannya tidak berkaitan dengan variabel-variabel lain dalam dataset.
+   - Contoh: Suatu survei di mana responden tidak mengisi beberapa pertanyaan secara acak.
+
+2. **Missing at Random (MAR)**:
+   - Missing value yang memiliki hubungan dengan variabel-variabel yang ada dalam dataset, tetapi tidak memiliki hubungan dengan nilai yang hilang itu sendiri.
+   - Kemunculannya mungkin bergantung pada variabel lain dalam dataset.
+   - Contoh: Data pendapatan yang tidak dilaporkan oleh responden dengan pendapatan tinggi.
+
+3. **Missing Not at Random (MNAR)**:
+   - Missing value yang memiliki hubungan dengan nilai yang hilang itu sendiri.
+   - Kemunculannya bergantung pada nilai yang hilang atau tidak diukur dalam dataset.
+   - Contoh: Data kesehatan yang tidak dilaporkan oleh responden yang memiliki kondisi kesehatan yang buruk.
+
+Memahami jenis-jenis missing value ini penting dalam analisis data, karena dapat mempengaruhi metode yang digunakan untuk menangani nilai yang hilang. Misalnya, jika data diperkirakan MCAR, maka teknik pengisian nilai yang hilang seperti imputasi dengan mean atau median bisa lebih cocok. Namun, jika data diperkirakan MAR atau MNAR, metode imputasi yang lebih kompleks atau model yang memperhitungkan mekanisme missing value mungkin diperlukan.
+
+## 3.2 Mengecek Missing Value
+Mengecek missing value adalah proses untuk memeriksa apakah ada nilai yang hilang atau tidak lengkap dalam suatu dataset. Nilai yang hilang ini dapat muncul dalam bentuk NULL, NaN (Not a Number), None, atau tanda lain yang menandakan bahwa data tidak tersedia atau tidak ada.
+
+Tujuan dari mengecek missing value adalah sebagai berikut:
+
+1. **Identifikasi Data yang Tidak Lengkap**: Mengecek missing value membantu Anda mengidentifikasi kolom atau baris dalam dataset Anda yang memiliki nilai yang hilang. Ini penting karena nilai yang hilang dapat mempengaruhi hasil analisis atau model yang Anda bangun.
+
+2. **Evaluasi Kualitas Data**: Dengan mengecek missing value, Anda dapat mengevaluasi kualitas data Anda. Data yang memiliki banyak nilai yang hilang mungkin perlu diperbaiki atau dihapus, tergantung pada kebutuhan analisis Anda.
+
+3. **Persiapan Data untuk Analisis**: Sebelum melakukan analisis data, penting untuk membersihkan dan menyiapkan data dengan benar. Mengecek missing value adalah langkah awal dalam proses pembersihan data untuk memastikan data Anda siap digunakan.
+
+4. **Pengambilan Keputusan yang Akurat**: Data yang lengkap dan berkualitas merupakan dasar untuk pengambilan keputusan yang akurat. Dengan mengecek missing value, Anda dapat memastikan bahwa data yang Anda gunakan untuk mengambil keputusan adalah lengkap dan dapat dipercaya.
+
+Dengan demikian, mengecek missing value merupakan langkah penting dalam analisis data yang memungkinkan Anda untuk memastikan kualitas dan keberlanjutan hasil analisis Anda.
