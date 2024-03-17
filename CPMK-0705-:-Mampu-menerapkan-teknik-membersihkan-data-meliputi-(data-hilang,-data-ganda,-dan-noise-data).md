@@ -5,7 +5,7 @@ Ada beberapa jenis anomali data yang mungkin perlu dibersihkan saat melakukan pr
 
 **Missing Values (Nilai yang Hilang)**
 
-![image](https://images.app.goo.gl/7ZjrhF6nhL9BMDYb7)
+![image](https://images.squarespace-cdn.com/content/v1/5e714fa1f7d532536a90c6e0/ec3a30a5-f850-497e-9cb0-774f29cb5553/missing+values.png?format=1500w)
 
 Data yang tidak lengkap atau tidak ada (NULL) perlu diidentifikasi dan diatasi. Hal ini dapat dilakukan dengan menghapus baris atau kolom yang memiliki nilai yang hilang, atau dengan mengisi nilai yang hilang dengan metode seperti rata-rata, median, atau interpolasi. 
 
