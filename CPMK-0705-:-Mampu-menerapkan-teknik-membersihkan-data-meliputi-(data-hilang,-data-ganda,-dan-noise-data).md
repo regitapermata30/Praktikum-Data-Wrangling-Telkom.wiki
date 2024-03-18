@@ -172,6 +172,7 @@ df = pd.DataFrame(data)
 print("DataFrame awal:")
 print(df)
 ```
+
 ```python
 # Inputasi nilai yang hilang menggunakan mean
 df_mean = df.fillna(df.mean())
@@ -179,6 +180,7 @@ df_mean = df.fillna(df.mean())
 print("\nDataFrame setelah inputasi dengan mean:")
 print(df_mean)
 ````
+
 ````python
 # Inputasi nilai yang hilang menggunakan median
 df_median = df.fillna(df.median())
@@ -186,6 +188,7 @@ df_median = df.fillna(df.median())
 print("\nDataFrame setelah inputasi dengan median:")
 print(df_median)
 ````
+
 ````python
 # Inputasi nilai yang hilang menggunakan modus
 df_mode = df.apply(lambda x: x.fillna(x.mode()[0]))
@@ -193,7 +196,11 @@ df_mode = df.apply(lambda x: x.fillna(x.mode()[0]))
 print("\nDataFrame setelah inputasi dengan modus:")
 print(df_mode)
 ```
+
+
 #### Handling missing value dengan menggunakan metode bfill dan ffill
+
+
 ```python
 import pandas as pd
 import numpy as np
