@@ -157,7 +157,7 @@ cleaned_df = df.dropna(axis=1)
 print("DataFrame setelah column-wise deletion:")
 cleaned_df
 ```
-3.3.1 Handling Missing Value dengan inputasi mean, median dan modus
+### 3.3.2 Handling Missing Value dengan inputasi mean, median dan modus
 
 ```python 
 import pandas as pd
@@ -198,7 +198,7 @@ print(df_mode)
 ```
 
 
-#### 3.3.2 Handling missing value dengan menggunakan metode bfill dan ffill
+### 3.3.3 Handling missing value dengan menggunakan metode bfill dan ffill
 
 
 ```python
