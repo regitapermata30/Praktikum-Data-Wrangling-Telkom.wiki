@@ -40,3 +40,22 @@ Tujuan dari mengecek missing value adalah sebagai berikut:
 4. **Pengambilan Keputusan yang Akurat**: Data yang lengkap dan berkualitas merupakan dasar untuk pengambilan keputusan yang akurat. Dengan mengecek missing value, Anda dapat memastikan bahwa data yang Anda gunakan untuk mengambil keputusan adalah lengkap dan dapat dipercaya.
 
 Dengan demikian, mengecek missing value merupakan langkah penting dalam analisis data yang memungkinkan Anda untuk memastikan kualitas dan keberlanjutan hasil analisis Anda.
+```python
+import pandas as pd
+import numpy as np
+
+# Membuat DataFrame dengan missing value
+data = {
+    'A': [1, 2, np.nan, 4],
+    'B': [5, np.nan, np.nan, 8],
+    'C': [np.nan, 10, 11, 12]
+}
+df = pd.DataFrame(data)
+df
+```
+```output
+A	B	C
+0	1.0	5.0	NaN
+1	2.0	NaN	10.0
+2	NaN	NaN	11.0
+3	4.0	8.0	12.0
