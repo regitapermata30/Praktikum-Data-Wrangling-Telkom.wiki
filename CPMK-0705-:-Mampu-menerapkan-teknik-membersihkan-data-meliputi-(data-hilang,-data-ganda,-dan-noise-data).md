@@ -103,7 +103,7 @@ Handling missing values adalah proses mengatasi nilai-nilai yang hilang dalam da
 Penanganan missing values adalah langkah yang penting untuk memastikan data yang diperoleh adalah akurat dan relevan dalam analisis.
 
 ### 3.3.1 Handling Missing Value dengan menghapus data
-![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/151004990/aa9a147d-387f-459f-9fb9-140afa14b09c)
+![image](https://miro.medium.com/v2/resize:fit:640/format:webp/1*O_f-msrDfLc7P_wb6fIekA.png)
 #### Listwise Deletion (Penghapusan Keseluruhan Baris)
 
 Listwise deletion, juga dikenal sebagai complete-case analysis, adalah metode untuk menangani missing values dengan menghapus baris data yang memiliki nilai yang hilang dalam salah satu kolom. Ini berarti jika ada setidaknya satu nilai yang hilang dalam baris data, baris tersebut akan dihapus dari analisis.
