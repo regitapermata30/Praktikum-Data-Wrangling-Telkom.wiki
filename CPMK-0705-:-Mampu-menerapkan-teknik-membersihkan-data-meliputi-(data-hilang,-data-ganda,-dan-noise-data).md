@@ -103,3 +103,48 @@ Handling missing values adalah proses mengatasi nilai-nilai yang hilang dalam da
 Penanganan missing values adalah langkah yang penting untuk memastikan data yang diperoleh adalah akurat dan relevan dalam analisis.
 
 ### 3.3.1 Handling Missing Value dengan menghapus data
+#### Listwise Deletion (Penghapusan Keseluruhan Baris)
+
+Listwise deletion, juga dikenal sebagai complete-case analysis, adalah metode untuk menangani missing values dengan menghapus baris data yang memiliki nilai yang hilang dalam salah satu kolom. Ini berarti jika ada setidaknya satu nilai yang hilang dalam baris data, baris tersebut akan dihapus dari analisis.
+
+Keuntungan dari listwise deletion adalah sederhana dan tidak memerlukan banyak pemrosesan data tambahan. Namun, kelemahannya adalah dapat menyebabkan kehilangan jumlah data yang signifikan, terutama jika ada banyak missing values dalam dataset. Selain itu, penghapusan baris secara acak dapat mengubah distribusi data, yang dapat mempengaruhi validitas hasil analisis.
+
+```python
+import pandas as pd
+import numpy as np
+
+# Membuat DataFrame dengan missing values
+data = {'A': [1, 2, np.nan, 4],
+        'B': [5, np.nan, np.nan, 8],
+        'C': [4, 5, np.nan, np.nan]}
+
+df = pd.DataFrame(data)
+
+# Menghapus baris dengan setidaknya satu nilai yang hilang
+cleaned_df = df.dropna()
+
+print("DataFrame setelah listwise deletion:")
+cleaned_df
+```
+
+#### Column-wise Deletion atau Pairwise Deletion
+
+Ini berarti kolom yang mengandung setidaknya satu nilai yang hilang akan dihapus dari dataset. Ini merupakan kebalikan dari "Listwise Deletion", di mana baris yang mengandung setidaknya satu nilai yang hilang dihapus.
+
+```python
+import pandas as pd
+import numpy as np
+
+# Membuat DataFrame dengan missing values
+data = {'A': [1, 2, np.nan, 4],
+        'B': [5, np.nan, np.nan, 8],
+        'C': [np.nan, np.nan, np.nan, np.nan]}
+
+df = pd.DataFrame(data)
+
+# Menghapus kolom yang mengandung setidaknya satu nilai yang hilang
+cleaned_df = df.dropna(axis=1)
+
+print("DataFrame setelah column-wise deletion:")
+cleaned_df
+```
