@@ -60,11 +60,11 @@ df
 2	9.0	NaN	11.0
 3	4.0	8.0	12.0
 ````
-Cek Tipe data dengan .dtypes
+Cek Tipe data dengan `.dtypes`
 ```python
 df.dtypes
 ````
-atau dengan menggunakan .info()
+atau dengan menggunakan `.info()`
 ```python 
 df.info()
 ```
@@ -156,4 +156,40 @@ cleaned_df = df.dropna(axis=1)
 
 print("DataFrame setelah column-wise deletion:")
 cleaned_df
+```
+3.3.1 Handling Missing Value dengan inputasi mean, median dan modus
+
+```python 
+import pandas as pd
+import numpy as np
+
+# Membuat DataFrame dengan nilai NaN
+data = {'A': [1, 2, np.nan, 4, 5],
+        'B': [np.nan, 2, 3, np.nan, 5],
+        'C': [1, np.nan, 3, 4, np.nan]}
+df = pd.DataFrame(data)
+
+print("DataFrame awal:")
+print(df)
+
+# Inputasi nilai yang hilang menggunakan mean
+df_mean = df.fillna(df.mean())
+
+print("\nDataFrame setelah inputasi dengan mean:")
+print(df_mean)
+````
+````python
+
+# Inputasi nilai yang hilang menggunakan median
+df_median = df.fillna(df.median())
+
+print("\nDataFrame setelah inputasi dengan median:")
+print(df_median)
+````
+````python
+# Inputasi nilai yang hilang menggunakan modus
+df_mode = df.apply(lambda x: x.fillna(x.mode()[0]))
+
+print("\nDataFrame setelah inputasi dengan modus:")
+print(df_mode)
 ```
