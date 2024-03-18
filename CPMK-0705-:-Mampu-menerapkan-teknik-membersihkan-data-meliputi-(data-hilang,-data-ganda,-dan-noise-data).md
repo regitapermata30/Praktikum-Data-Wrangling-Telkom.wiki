@@ -198,7 +198,7 @@ print(df_mode)
 ```
 
 
-#### Handling missing value dengan menggunakan metode bfill dan ffill
+#### 3.3.2 Handling missing value dengan menggunakan metode bfill dan ffill
 
 
 ```python
