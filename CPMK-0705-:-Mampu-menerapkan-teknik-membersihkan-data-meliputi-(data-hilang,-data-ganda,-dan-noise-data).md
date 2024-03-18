@@ -179,17 +179,17 @@ df_mean = df.fillna(df.mean())
 
 print("\nDataFrame setelah inputasi dengan mean:")
 print(df_mean)
-````
+```
 
-````python
+```python
 # Inputasi nilai yang hilang menggunakan median
 df_median = df.fillna(df.median())
 
 print("\nDataFrame setelah inputasi dengan median:")
 print(df_median)
-````
+```
 
-````python
+```python
 # Inputasi nilai yang hilang menggunakan modus
 df_mode = df.apply(lambda x: x.fillna(x.mode()[0]))
 
