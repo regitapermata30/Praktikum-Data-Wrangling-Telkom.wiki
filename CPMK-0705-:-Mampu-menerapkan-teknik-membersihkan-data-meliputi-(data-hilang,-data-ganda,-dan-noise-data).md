@@ -101,3 +101,5 @@ Handling missing values adalah proses mengatasi nilai-nilai yang hilang dalam da
    - Mengisi Missing Values dengan Nilai Khusus: Gunakan metode .fillna() untuk mengisi missing values dengan nilai yang ditentukan.
 
 Penanganan missing values adalah langkah yang penting untuk memastikan data yang diperoleh adalah akurat dan relevan dalam analisis.
+
+### 3.3.1 Handling Missing Value dengan menghapus data
