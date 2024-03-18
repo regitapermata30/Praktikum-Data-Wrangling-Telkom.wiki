@@ -83,4 +83,21 @@ missing_columns = df.columns[df.isnull().any()]
 missing_columns
 ```
 
-## Handling Missing Value
+## 3.3 Handling Missing Value
+Handling missing values adalah proses mengatasi nilai-nilai yang hilang dalam dataset. Nilai yang hilang dapat muncul karena berbagai alasan, seperti ketidakhadiran data, kesalahan pengumpulan data, atau kegagalan sistem. Penanganan yang tepat terhadap missing values penting untuk menjaga integritas dan keandalan analisis data. Berikut adalah konsep dan implementasi handling missing values dalam bahasa Python:
+
+1. **Identifikasi Missing Values**: Pertama, identifikasi nilai yang hilang dalam dataset. Biasanya, missing values direpresentasikan sebagai NaN (Not a Number) atau None dalam Python.
+
+2. **Pemahaman Tipe Missing Values**: Ada dua jenis missing values yang umum: missing values yang muncul secara acak (Missing Completely at Random/MCAR) atau missing values yang terkait dengan fitur atau variabel lain (Missing Not at Random/MNAR). Memahami tipe missing values dapat membantu dalam memilih metode yang tepat untuk menanganinya.
+
+3. **Strategi Penanganan Missing Values**: Terdapat beberapa strategi yang umum digunakan untuk menangani missing values:
+   - a. Menghapus baris/kolom yang mengandung missing values: Metode ini digunakan jika missing values hanya berjumlah kecil atau tidak signifikan dalam dataset.
+   - b. Mengisi missing values dengan nilai khusus: Metode ini melibatkan pengisian missing values dengan nilai yang relevan, seperti nilai rata-rata, median, modus, atau nilai yang dihasilkan oleh model prediktif.
+   - c. Menggunakan teknik imputasi yang lebih canggih: Metode ini melibatkan penggunaan algoritma atau model machine learning untuk mengisi missing values dengan pendekatan yang lebih canggih.
+
+4. **Implementasi**: Library pandas dalam bahasa Python menyediakan berbagai metode dan fungsi yang memudahkan penanganan missing values. Berikut adalah beberapa contoh implementasi:
+   - Mengidentifikasi Missing Values: Gunakan metode .isnull() atau .isna() untuk mengidentifikasi missing values dalam data frame.
+   - Menghapus Baris/Kolom dengan Missing Values: Gunakan metode .dropna() untuk menghapus baris atau kolom yang mengandung missing values.
+   - Mengisi Missing Values dengan Nilai Khusus: Gunakan metode .fillna() untuk mengisi missing values dengan nilai yang ditentukan.
+
+Penanganan missing values adalah langkah yang penting untuk memastikan data yang diperoleh adalah akurat dan relevan dalam analisis.
