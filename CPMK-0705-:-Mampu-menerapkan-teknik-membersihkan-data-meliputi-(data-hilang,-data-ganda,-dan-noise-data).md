@@ -46,7 +46,7 @@ import numpy as np
 
 # Membuat DataFrame dengan missing value
 data = {
-    'A': [1, 2, np.nan, 4],
+    'A': [1, 2, 9, 4],
     'B': [5, np.nan, np.nan, 8],
     'C': [np.nan, 10, 11, 12]
 }
@@ -54,8 +54,33 @@ df = pd.DataFrame(data)
 df
 ```
 ```output
-A	B	C
+         A	 B	 C
 0	1.0	5.0	NaN
 1	2.0	NaN	10.0
-2	NaN	NaN	11.0
+2	9.0	NaN	11.0
 3	4.0	8.0	12.0
+````
+Cek missing value dengan `.isnull()`
+```python 
+#cek jumlah missing value
+missing_value = df.isnull().sum()
+missing_value
+
+#memunculkan persentase missing value data 
+persentase_missing_value = df.isnull().mean()*100
+persentase_missing_value
+```
+Memunculkan baris dengan missing value
+```python
+# Memunculkan baris-baris dengan missing value
+missing_rows = df[df.isnull().any(axis=1)]
+missing_rows
+```
+Memunculkan kolom dengan missing value 
+```python
+# Memunculkan kolom-kolom dengan missing value
+missing_columns = df.columns[df.isnull().any()]
+missing_columns
+```
+
+## Handling Missing Value
