@@ -60,6 +60,14 @@ df
 2	9.0	NaN	11.0
 3	4.0	8.0	12.0
 ````
+Cek Tipe data dengan .dtypes
+```python
+df.dtypes
+````
+atau dengan menggunakan .info()
+```python 
+df.info()
+```
 Cek missing value dengan `.isnull()`
 ```python 
 #cek jumlah missing value
