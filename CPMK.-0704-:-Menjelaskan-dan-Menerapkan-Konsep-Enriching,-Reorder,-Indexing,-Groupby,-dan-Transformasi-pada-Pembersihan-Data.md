@@ -53,7 +53,7 @@ right_join = weather.merge(station_info, left_on='station', right_on='id', how='
 right_join.tail()
 ```
 
-## 4.2 Indexing
+## 4.2 Reordering dan Indexing
 ## 4.3 Groupby
 ```python
 import numpy as np
