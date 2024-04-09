@@ -56,6 +56,31 @@ right_join.tail()
 
 ## 4.2 Indexing
 ## 4.3 Groupby
+```python
+import numpy as np
+import pandas as pd
+data = {
+     'Nama': ['Alice', 'Bob', 'Charlie', 'David', 'Eva', 'Frank', 'Alice', 'Bob', 'Charlie', 'David'],
+     'Kota': ['Jakarta', 'Bandung', 'Jakarta', 'Surabaya', 'Bandung', 'Surabaya', 'Jakarta', 'Bandung', 'Jakarta', 'Surabaya'],
+     'Usia': [25, 30, 35, 40, 45, 50, 28, 33, 38, 43],
+     'Nilai': [85, 92, 78, 88, 95, 82, 89, 90, 84, 91]}
+df = pd.DataFrame(data)
+```
+```python
+grouped_df = df.groupby('Kota')
+
+for name, group in grouped_df:
+     print("Kota:", name)
+     print(group)
+     print("\n")
+```
+### 4.3.2 GroupBy dengan Agregate
+```python
+# GroupBy berdasarkan kolom 'nama_kolom' dan menghitung rata-rata nilai di setiap grup
+result = df.groupby('nama_kolom').agg({'Value': 'mean'})
+print(result)
+```
+Fungsi agregasi 'mean' dapat diganti dengan fungsi agregasi lainnya seperti 'sum', 'min', 'max', 'count', dll. sesuai dengan tujuan analisis data yang dilakukan.
 ## 4.4 Pivot
 ### 4.4.1 Pivot with ``pd.pivot``
 ```python
