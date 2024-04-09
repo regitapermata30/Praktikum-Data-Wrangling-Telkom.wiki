@@ -31,11 +31,40 @@ plt.show()
 
 ##  4.1 Enriching Data
 Enrinching data merupakan proses untuk meningkatkan atau memeperbaiki data mentah/ raw data yang sudah ada. Salah satu metodenya yaitu penggabungan data menjadi satu kesatuan agar dapat menjadi acuan keperluan bisnis.
+**How to Enrich?**
+![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/54e7721c-6547-4eed-b524-7b79c268ab7f)
+### 4.1.1 Merging DataFrame
+```python
+# Read data
+import pandas as pd
+weather = pd.read_csv('data/nyc_weather_2018.csv')
+station_info = pd.read_csv('data/weather_stations.csv')
+# Inner join
+inner_join = weather.merge(station_info, left_on='station', right_on='id')
+inner_join.sample(5, random_state=0)
+```
+We can remove the duplication of information in the `station` and `id` columns by renaming one of them before the merge and then simply using `on`:
+```python
+weather.merge(station_info.rename(dict(id='station'), axis=1), on='station').sample(5, random_state=0)
+```
+```python
+left_join = station_info.merge(weather, left_on='id', right_on='station', how='left')
+right_join = weather.merge(station_info, left_on='station', right_on='id', how='right')
 
+right_join.tail()
+```
 
 ## 4.2 Indexing
 ## 4.3 Groupby
 ## 4.4 Pivot
+### 4.4.1 Pivot with ``pd.pivot``
+```python
+pivoted_df = long_df.pivot(index='date', columns='datatype', values='temp_C')
+pivoted_df.head()
+```
+```python
+pivoted_df['temp_F']['TMIN'].head()
+```
 ```python
 import pandas as pd
 # Dataframe
@@ -50,4 +79,43 @@ data = pd.DataFrame({
 pivot1 = data.pivot(index='murid', columns='pelajaran', values='nilai')
 print('Pivoting with single column measurement:\n', pivot1)
 ```
+### 4.4.2 Pivot with ``pd.melt``
+```python
+import pandas as pd
+# Dataframe
+data = pd.DataFrame({
+  'kelas': 6*['A'] + 6*['B'],
+  'murid': 2*['A1'] + 2*['A2'] + 2*['A3'] + 2*['B1'] + 2*['B2'] + 2*['B3'],
+  'pelajaran': 6*['math','english'],
+  'nilai': [90,60,70,85,50,60,100,40,95,80,60,45]
+}, columns=['kelas','murid','pelajaran','nilai'])
 
+# Pivoting dataframe
+data_pivot = data.pivot_table(index='kelas',columns='pelajaran',values='nilai',aggfunc='mean').reset_index()
+print('Pivoting dataframe:\n', data_pivot)
+# [1] Melting dataframe data_pivot
+data_melt_1 = pd.melt(data_pivot)
+print('Melting dataframe:\n', data_melt_1)
+```
+```python
+import pandas as pd
+# Dataframe
+data = pd.DataFrame({
+  'kelas': 6*['A'] + 6*['B'],
+  'murid': 2*['A1'] + 2*['A2'] + 2*['A3'] + 2*['B1'] + 2*['B2'] + 2*['B3'],
+  'pelajaran': 6*['math','english'],
+  'nilai': [90,60,70,85,50,60,100,40,95,80,60,45]
+}, columns=['kelas','murid','pelajaran','nilai'])
+# Pivoting dataframe
+data_pivot = data.pivot_table(index='kelas',columns='pelajaran',values='nilai', aggfunc='mean').reset_index()
+print('Pivoting dataframe:\n', data_pivot)
+# [3.a] Melting dataframe data_pivot dengan value_vars
+data_melt_3a = pd.melt(data_pivot, value_vars=['math'])
+print('Melting dataframe dengan value_vars:\n', data_melt_3a)
+# [3.b] Melting dataframe data_pivot dengan id_vars dan value_vars
+data_melt_3b = pd.melt(data_pivot, id_vars='kelas', value_vars=['math'])
+print('Melting dataframe dengan id_vars dan value_vars:\n', data_melt_3b)
+# [4] Melting dataframe data_pivot dengan id_vars, value_vars, var_name. dan value_name
+data_melt_4 = pd.melt(data_pivot, id_vars='kelas', value_vars=['english','math'], var_name='pelajaran', value_name='nilai')
+print('Melting dataframe dengan id_vars, value_vars, var_name. dan value_name:\n', data_melt_4)
+```
