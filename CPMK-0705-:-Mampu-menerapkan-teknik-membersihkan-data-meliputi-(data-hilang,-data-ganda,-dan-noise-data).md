@@ -200,6 +200,16 @@ print(df_mode)
 
 ### 3.3.3 Handling missing value dengan menggunakan metode bfill dan ffill
 
+**ffill (forward fill)**:
+   - Metode ini mengisi nilai yang hilang dengan nilai yang terakhir kali ditemukan sebelumnya. 
+   - Jika terdapat nilai yang hilang pada suatu baris, nilai tersebut akan diisi dengan nilai dari baris sebelumnya yang memiliki nilai terakhir (tidak kosong).
+   - Ini berguna saat kita ingin menjaga tren atau pola dari data yang ada, dengan mengisi nilai yang hilang dengan nilai terdekat sebelumnya.
+
+**bfill (backward fill)**:
+   - Metode ini mengisi nilai yang hilang dengan nilai yang pertama kali ditemukan setelahnya.
+   - Jika terdapat nilai yang hilang pada suatu baris, nilai tersebut akan diisi dengan nilai dari baris setelahnya yang memiliki nilai pertama (tidak kosong).
+   - Biasanya digunakan saat kita ingin memproyeksikan nilai-nilai ke belakang dari data yang ada, seperti dalam peramalan, di mana kita mengisi nilai yang hilang dengan nilai yang pertama kali muncul setelahnya.
+
 
 ```python
 import pandas as pd
@@ -226,4 +236,4 @@ df_bfill = df.fillna(method='bfill')
 print("\nDataFrame setelah backward fill:")
 print(df_bfill)
 ```
-
+Dalam konteks pengisian nilai yang hilang, pemilihan antara `ffill` dan `bfill` tergantung pada kebutuhan analisis data dan konteks dari data yang sedang dihadapi.
