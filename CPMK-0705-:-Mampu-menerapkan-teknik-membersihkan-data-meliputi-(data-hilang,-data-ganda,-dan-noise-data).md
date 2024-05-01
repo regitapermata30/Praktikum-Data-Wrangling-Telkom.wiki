@@ -242,13 +242,18 @@ Dalam konteks pengisian nilai yang hilang, pemilihan antara `ffill` dan `bfill` 
 Outlier adalah sehimpunan nilai yang  bersifat sangat berbeda dalam sebuah kumpulan data.
 Berikut pendekatan dalam analisis outlier:
 * Pendekatan Grafis
-` **Boxplot** `
+** Boxplot **
+ 
 ![WhatsApp Image 2024-05-01 at 20 11 03_f936dd12](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/6abe320a-113f-4fd9-a663-5a7aebc1a29f)
 
-` Scatter Plot `
+** Scatter Plot**
+
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/eaeb1dc7-ceb0-454e-ba95-aa583c866b0c)
 
-` QQ-Plot
+ **QQ-Plot**
+
+![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/17b7a7b2-3419-49e8-b792-d2f2aec97747)
+
 
 * Model Based (Statistical Approach)
 Memanfaatkan uji statistik untuk mendeteksi Outlier harus memperhatikan distribusi data (ex. distribusi normal, distribusi poison, distribusi gamma,dsb), parameter distribusi (ex: mean, median, varian), jumlah outlier yang dapat diterima (selang kepercayaan).
@@ -261,26 +266,64 @@ Data direpresentasikan ke dalam bentuk vektor. Contoh: Density Based, Nearest Ne
 ## 3.3.1 Metode Deteksi Outlier 
 ### IQR (Inter-quartile range)
 Metode ini digunakan untuk mengukur sebaran data antar kuantil pertama (Q1) dan kuartil ketiga(Q3) dalam kumpulan data. Jika suatu titik data berada di luar batas atas (Q3 + 1,5*IQR) atau batas bawah (Q1 - 1,5*IQR), maka data tersebut merupakan outlier. 
+```python
+import numpy as np
+
+def detect_outliers_iqr(data):
+    # Disini didapat Quartil 1 dan Quartil 3
+    q1 = np.percentile(data, 25)
+    q3 = np.percentile(data, 75)
+
+    # Menghitung IQR - Interquartil Range - Jangkauan
+    iqr = q3 - q1
+
+    # Menghitung Batas atas dan Bawahnya, untuk menentukan jika ada nilai yang lebih dari ini maka dianggap outlier.
+    lower_bound = q1 - (1.5 * iqr)
+    upper_bound = q3 + (1.5 * iqr)
+
+    # Nah disini seperti yang aku bilang diatas adalah untuk mengidentifikasi outlier
+    outliers = [x for x in data if x < lower_bound or x > upper_bound]
+    # jika x lebih kecil dari batas bawah atau lebih besar dari batas atas maka dianggap outlier
+
+    return outliers
+
+# Contoh penggunaan
+data = [1, 2, 3, 4, 5, 6, 7, 30, 100]
+outliers = detect_outliers_iqr(data)
+print("Outliers:", outliers)
+```
 
 ### Z-score 
 Z-score digunakan untuk mengukur seberapa jauh suatu nilai dari nilai rata-rata dalam satuan standar deviasi. Perlu dicatat bahwa metode Z-score memiliki asumsi bahwa datanya mengikuti `distribusi normal`. Formula Z-score adalah sebagai berikut:
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/ca136ea7-9720-42f6-bfc2-93f3b980fb1d)
 
-
 Di mana:
 - \( Z \) adalah Z-score,
 - \( X \) adalah nilai yang ingin dihitung Z-score-nya,
-- \( \mu \) adalah nilai rata-rata dari sampel atau populasi,
-- \( \sigma \) adalah standar deviasi dari sampel atau populasi.
+- \( miu \) adalah nilai rata-rata dari sampel atau populasi,
+- \( sigma \) adalah standar deviasi dari sampel atau populasi.
 
-Berikut langkah-langkahnya:
+``` python
+import numpy as np
+from scipy import stats
 
-1. Hitung nilai rata-rata (\( \mu \)) dari sampel atau populasi.
-2. Hitung standar deviasi (\( \sigma \)) dari sampel atau populasi.
-3. Tentukan nilai \( X \) yang ingin Anda hitung Z-score-nya.
-4. Substitusi nilai \( X \), \( \mu \), dan \( \sigma \) ke dalam rumus Z-score.
+def detect_outliers_zscore(data, threshold=3):
+    # Menghitung skor Z
+    z_scores = np.abs(stats.zscore(data))
 
-### 
+    # Mengidentifikasi outlier
+    outliers = [data[i] for i, z in enumerate(z_scores) if z > threshold]
+    return outliers
+
+# Contoh penggunaan
+data = [10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 500]
+outliers = detect_outliers_zscore(data)
+print("Outliers:", outliers)
+```
+
+## 3.3.2 Handling Outlier
+ 
+
 # 3.4 TRANSFORMASI DATA 
 Transformasi data adalah proses mengubah atau memodifikasi data menjadi format atau representasi lain yang lebih sesuai atau berguna untuk analisis atau keperluan lainnya. Ini bisa mencakup penghapusan atau penggabungan kolom, normalisasi nilai-nilai data, atau bahkan penghitungan statistik baru berdasarkan data yang ada. Transformasi data penting dalam analisis data untuk memastikan data yang digunakan sesuai dengan kebutuhan analisis yang dilakukan.
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/c886460e-6394-49dd-a093-e5ceb2f4216f)
