@@ -284,7 +284,7 @@ N(x,k) adalah himpunan yg berisi k tetangga terdekat x, y adalah tetangga terdek
 
 ## 3.3.1 Metode Deteksi Outlier 
 ### IQR (Inter-quartile range)
-Metode ini digunakan untuk mengukur sebaran data antar kuantil pertama (Q1) dan kuartil ketiga(Q3) dalam kumpulan data. Jika suatu titik data berada di luar batas atas (Q3 + 1,5*IQR) atau batas bawah (Q1 - 1,5*IQR), maka data tersebut merupakan outlier. 
+Metode ini digunakan untuk mengukur sebaran data antar kuantil pertama (Q1) dan kuartil ketiga(Q3) dalam kumpulan data. Jika suatu titik data berada di luar batas atas (Q3 + 1,5 * IQR) atau batas bawah (Q1 - 1,5 * IQR), maka data tersebut merupakan outlier. 
 ```python
 import numpy as np
 
@@ -312,8 +312,8 @@ outliers = detect_outliers_iqr(data)
 print("Outliers:", outliers)
 ```
 
-### Z-score 
-Z-score digunakan untuk mengukur seberapa jauh suatu nilai dari nilai rata-rata dalam satuan standar deviasi. Perlu dicatat bahwa metode Z-score memiliki asumsi bahwa datanya mengikuti `distribusi normal`. Formula Z-score adalah sebagai berikut:
+### Z-Score 
+Z-Score digunakan untuk mengukur seberapa jauh suatu nilai dari nilai rata-rata dalam satuan standar deviasi. Perlu dicatat bahwa metode Z-score memiliki asumsi bahwa datanya mengikuti `distribusi normal`. Formula Z-score adalah sebagai berikut:
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/ca136ea7-9720-42f6-bfc2-93f3b980fb1d)
 
 Di mana:
