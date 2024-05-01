@@ -240,10 +240,42 @@ Dalam konteks pengisian nilai yang hilang, pemilihan antara `ffill` dan `bfill` 
 
 # 3.3 OUTLIER 
 Outlier adalah sehimpunan nilai yang  bersifat sangat berbeda dalam sebuah kumpulan data.
+Berikut pendekatan dalam analisis outlier:
+* Pendekatan Grafis
+` **Boxplot** `
+` Scatter Plot `
+` QQ-Plot
+
+* Model Based (Statistical Approach)
+Memanfaatkan uji statistik untuk mendeteksi Outlier harus memperhatikan distribusi data (ex. distribusi normal, distribusi poison, distribusi gamma,dsb), parameter distribusi (ex: mean, median, varian), jumlah outlier yang dapat diterima (selang kepercayaan).
+
+* Distance Based
+Data direpresentasikan ke dalam bentuk vektor. Contoh: Density Based, Nearest Neighbor Based, clistering Based. 
+
+* Deviation Based
+
 ## 3.3.1 Metode Deteksi Outlier 
-### IQR
+### IQR (Inter-quartile range)
+Metode ini digunakan untuk mengukur sebaran data antar kuantil pertama (Q1) dan kuartil ketiga(Q3) dalam kumpulan data. Jika suatu titik data berada di luar batas atas (Q3 + 1,5*IQR) atau batas bawah (Q1 - 1,5*IQR), maka data tersebut merupakan outlier. 
 
 ### Z-score 
+Z-score digunakan untuk mengukur seberapa jauh suatu nilai dari nilai rata-rata dalam satuan standar deviasi. Perlu dicatat bahwa metode Z-score memiliki asumsi bahwa datanya mengikuti `distribusi normal`. Formula Z-score adalah sebagai berikut:
+
+\[ Z = \frac{{X - \mu}}{\sigma} \]
+
+Di mana:
+- \( Z \) adalah Z-score,
+- \( X \) adalah nilai yang ingin dihitung Z-score-nya,
+- \( \mu \) adalah nilai rata-rata dari sampel atau populasi,
+- \( \sigma \) adalah standar deviasi dari sampel atau populasi.
+
+Berikut langkah-langkahnya:
+
+1. Hitung nilai rata-rata (\( \mu \)) dari sampel atau populasi.
+2. Hitung standar deviasi (\( \sigma \)) dari sampel atau populasi.
+3. Tentukan nilai \( X \) yang ingin Anda hitung Z-score-nya.
+4. Substitusi nilai \( X \), \( \mu \), dan \( \sigma \) ke dalam rumus Z-score.
+
 ### 
 # 3.4 TRANSFORMASI DATA 
 Transformasi data adalah proses mengubah atau memodifikasi data menjadi format atau representasi lain yang lebih sesuai atau berguna untuk analisis atau keperluan lainnya. Ini bisa mencakup penghapusan atau penggabungan kolom, normalisasi nilai-nilai data, atau bahkan penghitungan statistik baru berdasarkan data yang ada. Transformasi data penting dalam analisis data untuk memastikan data yang digunakan sesuai dengan kebutuhan analisis yang dilakukan.
