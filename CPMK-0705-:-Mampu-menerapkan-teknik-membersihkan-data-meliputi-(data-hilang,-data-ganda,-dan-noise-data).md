@@ -243,7 +243,11 @@ Outlier adalah sehimpunan nilai yang  bersifat sangat berbeda dalam sebuah kumpu
 Berikut pendekatan dalam analisis outlier:
 * Pendekatan Grafis
 ` **Boxplot** `
+![WhatsApp Image 2024-05-01 at 20 11 03_f936dd12](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/6abe320a-113f-4fd9-a663-5a7aebc1a29f)
+
 ` Scatter Plot `
+![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/eaeb1dc7-ceb0-454e-ba95-aa583c866b0c)
+
 ` QQ-Plot
 
 * Model Based (Statistical Approach)
@@ -260,8 +264,8 @@ Metode ini digunakan untuk mengukur sebaran data antar kuantil pertama (Q1) dan 
 
 ### Z-score 
 Z-score digunakan untuk mengukur seberapa jauh suatu nilai dari nilai rata-rata dalam satuan standar deviasi. Perlu dicatat bahwa metode Z-score memiliki asumsi bahwa datanya mengikuti `distribusi normal`. Formula Z-score adalah sebagai berikut:
+![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/ca136ea7-9720-42f6-bfc2-93f3b980fb1d)
 
-\[ Z = \frac{{X - \mu}}{\sigma} \]
 
 Di mana:
 - \( Z \) adalah Z-score,
