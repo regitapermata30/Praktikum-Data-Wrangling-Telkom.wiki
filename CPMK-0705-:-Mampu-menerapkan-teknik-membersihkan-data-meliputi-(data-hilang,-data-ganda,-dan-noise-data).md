@@ -256,6 +256,7 @@ Berikut pendekatan dalam analisis outlier:
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/17b7a7b2-3419-49e8-b792-d2f2aec97747)
 
 **Histogram**
+
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/8ca7c848-e613-46ee-bcd7-e159c7bb1903)
 
 
@@ -268,14 +269,18 @@ Data direpresentasikan ke dalam bentuk vektor. Contoh:
 1.  Density Based
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/dd22b745-f780-4bba-947b-d2475687c1d8)
 
-![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/32ec26ca-10fe-42f5-a2f5-c600107aefaf)
+Berdasakan pendekatan density based, outlier adalah titik yg berada pada daerah dengan kepadatan rendah.
+
+![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/75e64b14-367a-4b9f-9157-92ae307a3014)
+
+N(x,k) adalah himpunan yg berisi k tetangga terdekat x, y adalah tetangga terdekat dari x dan |N(x,k)| adalah banyaknya anggota himpunan N(x,k).
 
 2. Nearest Neighbor Based 
 
 3. Cluster Based 
+
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/bb22af7b-d65d-42d5-953e-861463081264)
  
-
 
 ## 3.3.1 Metode Deteksi Outlier 
 ### IQR (Inter-quartile range)
