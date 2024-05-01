@@ -1,4 +1,4 @@
-## 3.1 Cleaning Data 
+# 3.1 Cleaning Data 
 Membersihkan data membuat data lebih mudah disimpan, dicari, dan digunakan kembali. Misalnya menyimpan data dalam model yang tepat jauh lebih mudah setelah dibersihkan terlebih dahulu. Bayangkan jika memiliki data dengan kolom yang harus disimpan dalam format tertentu, misalnya tanggal, angka, atau alamat email. Dengan menstandardisasi data dan membersihkan atau menghapus catatan yang tidak sesuai, Anda dapat memastikan konsistensi data sehingga akan mempermudah pekerjaan dalam analisis data lebih lanjut
 
 Ada beberapa jenis anomali data yang mungkin perlu dibersihkan saat melakukan proses pembersihan data. Beberapa di antaranya missing value, outlier, duplikat data dll
@@ -26,7 +26,7 @@ Data yang tidak lengkap atau tidak ada (NULL) perlu diidentifikasi dan diatasi. 
 
 Memahami jenis-jenis missing value ini penting dalam analisis data, karena dapat mempengaruhi metode yang digunakan untuk menangani nilai yang hilang. Misalnya, jika data diperkirakan MCAR, maka teknik pengisian nilai yang hilang seperti imputasi dengan mean atau median bisa lebih cocok. Namun, jika data diperkirakan MAR atau MNAR, metode imputasi yang lebih kompleks atau model yang memperhitungkan mekanisme missing value mungkin diperlukan.
 
-## 3.2 Mengecek Missing Value
+## 3.1.2 Mengecek Missing Value
 Mengecek missing value adalah proses untuk memeriksa apakah ada nilai yang hilang atau tidak lengkap dalam suatu dataset. Nilai yang hilang ini dapat muncul dalam bentuk NULL, NaN (Not a Number), None, atau tanda lain yang menandakan bahwa data tidak tersedia atau tidak ada.
 
 Tujuan dari mengecek missing value adalah sebagai berikut:
@@ -91,7 +91,7 @@ missing_columns = df.columns[df.isnull().any()]
 missing_columns
 ```
 
-## 3.3 Handling Missing Value
+## 3.1.3 Handling Missing Value
 Handling missing values adalah proses mengatasi nilai-nilai yang hilang dalam dataset. Nilai yang hilang dapat muncul karena berbagai alasan, seperti ketidakhadiran data, kesalahan pengumpulan data, atau kegagalan sistem. Penanganan yang tepat terhadap missing values penting untuk menjaga integritas dan keandalan analisis data. Berikut adalah konsep dan implementasi handling missing values dalam bahasa Python:
 
 1. **Identifikasi Missing Values**: Pertama, identifikasi nilai yang hilang dalam dataset. Biasanya, missing values direpresentasikan sebagai NaN (Not a Number) atau None dalam Python.
@@ -110,7 +110,7 @@ Handling missing values adalah proses mengatasi nilai-nilai yang hilang dalam da
 
 Penanganan missing values adalah langkah yang penting untuk memastikan data yang diperoleh adalah akurat dan relevan dalam analisis.
 
-### 3.3.1 Handling Missing Value dengan menghapus data
+### Handling Missing Value dengan menghapus data
 ![image](https://miro.medium.com/v2/resize:fit:640/format:webp/1*O_f-msrDfLc7P_wb6fIekA.png)
 #### Listwise Deletion (Penghapusan Keseluruhan Baris)
 
@@ -157,7 +157,7 @@ cleaned_df = df.dropna(axis=1)
 print("DataFrame setelah column-wise deletion:")
 cleaned_df
 ```
-### 3.3.2 Handling Missing Value dengan inputasi mean, median dan modus
+### Handling Missing Value dengan inputasi mean, median dan modus
 
 ```python 
 import pandas as pd
@@ -198,7 +198,7 @@ print(df_mode)
 ```
 
 
-### 3.3.3 Handling missing value dengan menggunakan metode bfill dan ffill
+### Handling missing value dengan menggunakan metode bfill dan ffill
 
 **ffill (forward fill)**:
    - Metode ini mengisi nilai yang hilang dengan nilai yang terakhir kali ditemukan sebelumnya. 
@@ -238,7 +238,14 @@ print(df_bfill)
 ```
 Dalam konteks pengisian nilai yang hilang, pemilihan antara `ffill` dan `bfill` tergantung pada kebutuhan analisis data dan konteks dari data yang sedang dihadapi.
 
-# 3.4 Transformasi Data 
+# 3.3 OUTLIER 
+Outlier adalah sehimpunan nilai yang  bersifat sangat berbeda dalam sebuah kumpulan data.
+## 3.3.1 Metode Deteksi Outlier 
+### IQR
+
+### Z-score 
+### 
+# 3.4 TRANSFORMASI DATA 
 Transformasi data adalah proses mengubah atau memodifikasi data menjadi format atau representasi lain yang lebih sesuai atau berguna untuk analisis atau keperluan lainnya. Ini bisa mencakup penghapusan atau penggabungan kolom, normalisasi nilai-nilai data, atau bahkan penghitungan statistik baru berdasarkan data yang ada. Transformasi data penting dalam analisis data untuk memastikan data yang digunakan sesuai dengan kebutuhan analisis yang dilakukan.
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/c886460e-6394-49dd-a093-e5ceb2f4216f)
 `Wide vs. Long Format Data`, about the data Daily temperature from the [National Centers for Environmental Information (NCEI) API](https://www.ncdc.noaa.gov/cdo-web/webservices/v2).
