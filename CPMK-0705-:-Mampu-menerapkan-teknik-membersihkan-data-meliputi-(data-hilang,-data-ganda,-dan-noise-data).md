@@ -242,11 +242,12 @@ Dalam konteks pengisian nilai yang hilang, pemilihan antara `ffill` dan `bfill` 
 Outlier adalah sehimpunan nilai yang  bersifat sangat berbeda dalam sebuah kumpulan data.
 Berikut pendekatan dalam analisis outlier:
 * Pendekatan Grafis
-** Boxplot **
+
+**Boxplot**
  
 ![WhatsApp Image 2024-05-01 at 20 11 03_f936dd12](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/6abe320a-113f-4fd9-a663-5a7aebc1a29f)
 
-** Scatter Plot**
+**Scatter Plot**
 
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/eaeb1dc7-ceb0-454e-ba95-aa583c866b0c)
 
@@ -254,14 +255,17 @@ Berikut pendekatan dalam analisis outlier:
 
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/17b7a7b2-3419-49e8-b792-d2f2aec97747)
 
-
 * Model Based (Statistical Approach)
 Memanfaatkan uji statistik untuk mendeteksi Outlier harus memperhatikan distribusi data (ex. distribusi normal, distribusi poison, distribusi gamma,dsb), parameter distribusi (ex: mean, median, varian), jumlah outlier yang dapat diterima (selang kepercayaan).
 
 * Distance Based
-Data direpresentasikan ke dalam bentuk vektor. Contoh: Density Based, Nearest Neighbor Based, clistering Based. 
+Data direpresentasikan ke dalam bentuk vektor. Contoh: 
+> Density Based
+> Nearest Neighbor Based 
+> Cluster Based 
+![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/bb22af7b-d65d-42d5-953e-861463081264)
+ 
 
-* Deviation Based
 
 ## 3.3.1 Metode Deteksi Outlier 
 ### IQR (Inter-quartile range)
@@ -322,7 +326,22 @@ print("Outliers:", outliers)
 ```
 
 ## 3.3.2 Handling Outlier
- 
+1. Menghapus Outlier
+```python
+import numpy as np
+
+def remove_outliers(data, threshold=3):
+    mean = np.mean(data)
+    std_dev = np.std(data)
+    outliers = [x for x in data if (x - mean) / std_dev > threshold]
+    data_clean = [x for x in data if x not in outliers]
+    return data_clean
+
+# Contoh penggunaan
+data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100]
+data_clean = remove_outliers(data)
+print("Data clean:", data_clean)
+```
 
 # 3.4 TRANSFORMASI DATA 
 Transformasi data adalah proses mengubah atau memodifikasi data menjadi format atau representasi lain yang lebih sesuai atau berguna untuk analisis atau keperluan lainnya. Ini bisa mencakup penghapusan atau penggabungan kolom, normalisasi nilai-nilai data, atau bahkan penghitungan statistik baru berdasarkan data yang ada. Transformasi data penting dalam analisis data untuk memastikan data yang digunakan sesuai dengan kebutuhan analisis yang dilakukan.
