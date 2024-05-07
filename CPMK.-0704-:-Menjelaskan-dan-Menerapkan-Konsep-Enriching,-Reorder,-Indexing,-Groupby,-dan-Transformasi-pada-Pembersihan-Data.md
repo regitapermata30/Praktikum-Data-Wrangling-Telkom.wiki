@@ -25,6 +25,20 @@ right_join.tail()
 
 ## 4.2 Reordering dan Indexing
 ## 4.3 Groupby
+Groupby adalah operasi yang umum digunakan dalam analisis data untuk mengelompokkan data berdasarkan nilai tertentu pada satu atau beberapa kolom. Setelah dilakukan pengelompokan, kita dapat menerapkan fungsi agregasi untuk merangkum informasi yang berkaitan dengan kelompok tersebut.
+
+### Fungsi Agregasi dalam Groupby:
+Setelah kita mengelompokkan data, kita ingin merangkum informasi dalam setiap kelompok. Beberapa fungsi agregasi umum yang dapat digunakan melibatkan perhitungan statistik seperti sum, mean, median, min, max, dan lainnya.
+
+Kapan Kita Menggunakan Groupby?
+* Analisis Berdasarkan Kategori: Groupby sangat berguna ketika kita ingin menganalisis data berdasarkan kategori tertentu. Misalnya, kita dapat mengelompokkan data penjualan berdasarkan kategori produk, kota, atau waktu.
+
+* Segmentasi Pelanggan: Dalam analisis pemasaran, kita sering ingin mengelompokkan pelanggan berdasarkan karakteristik tertentu seperti pembelian total atau frekuensi pembelian. Ini memungkinkan kita mengidentifikasi segmentasi pelanggan untuk strategi pemasaran yang lebih baik.
+
+* Aggregasi Waktu: Groupby sering digunakan untuk merangkum data berdasarkan interval waktu tertentu. Misalnya, mengelompokkan data penjualan bulanan atau tahunan untuk melihat tren jangka panjang.
+
+* Data Cleansing dan Pemrosesan: Groupby juga digunakan untuk membersihkan atau memproses data. Misalnya, menghapus atau mengganti nilai-nilai yang hilang berdasarkan kelompok tertentu.
+
 ```python
 import numpy as np
 import pandas as pd
