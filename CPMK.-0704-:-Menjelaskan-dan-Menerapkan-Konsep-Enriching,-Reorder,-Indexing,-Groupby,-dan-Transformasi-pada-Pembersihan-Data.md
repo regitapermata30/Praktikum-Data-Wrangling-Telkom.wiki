@@ -65,6 +65,19 @@ print(result)
 ```
 Fungsi agregasi 'mean' dapat diganti dengan fungsi agregasi lainnya seperti 'sum', 'min', 'max', 'count', dll. sesuai dengan tujuan analisis data yang dilakukan.
 ## 4.4 Pivot
+Pivot table adalah alat analisis yang kuat dalam pengolahan data, terutama digunakan untuk merangkum dan menganalisis informasi dalam dataset tabular. Fungsinya adalah mengorganisir dan menyusun data dalam bentuk tabel yang lebih informatif dan mudah dipahami.
+
+### Kapan Pivot Table Digunakan?
+* Agregasi Data Berdasarkan Kategori: Pivot table sangat berguna ketika kita ingin melihat ringkasan data berdasarkan beberapa kriteria tertentu. Misalnya, dalam dataset penjualan, kita dapat menggunakan pivot table untuk melihat total penjualan berdasarkan kategori produk atau wilayah geografis.
+
+* Menganalisis Data Waktu: Jika kita memiliki data yang mencakup dimensi waktu, pivot table dapat membantu menganalisis tren dan pola seiring waktu. Misalnya, kita dapat membuat pivot table untuk melihat penjualan bulanan atau tahunan.
+
+* Menggabungkan Data dari Beberapa Sumber: Pivot table dapat digunakan untuk menggabungkan informasi dari beberapa tabel atau dataset. Ini membantu dalam menyusun data yang tersebar menjadi suatu tampilan yang lebih terstruktur.
+
+* Analisis Kategori Silang: Jika kita ingin memahami hubungan antara dua atau lebih kategori, pivot table dapat membantu membuat tabel silang (cross-tabulation). Contohnya, kita dapat membuat pivot table untuk melihat seberapa banyak produk tertentu yang dibeli oleh pelanggan dari berbagai kelompok usia.
+
+Contoh Penerapan Pivot Table dalam Python
+
 ### 4.4.1 Pivot with ``pd.pivot``
 ```python
 pivoted_df = long_df.pivot(index='date', columns='datatype', values='temp_C')
