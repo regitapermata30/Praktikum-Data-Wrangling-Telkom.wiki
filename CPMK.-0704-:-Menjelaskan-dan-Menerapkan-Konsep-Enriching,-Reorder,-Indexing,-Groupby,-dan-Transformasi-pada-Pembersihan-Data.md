@@ -23,14 +23,49 @@ right_join = weather.merge(station_info, left_on='station', right_on='id', how='
 right_join.tail()
 ```
 
-## 4.2 Reordering dan Indexing
-## 4.3 Groupby
+# 4.2 Agregasi Data
+Agregasi data merupakan proses penggabungan, peringkasan, atau transformasi data dari bentuk yang lebih rinci menjadi bentuk yang lebih ringkas atau lebih mudah dipahami. Ini sering melibatkan penggunaan fungsi statistik atau operasi matematis untuk menghitung nilai-nilai ringkasan dari kumpulan data yang lebih besar. Berikut adalah beberapa poin penting dalam konsep agregasi data:
+
+### **Tujuan Agregasi Data:**
+   * Menggabungkan data yang berbeda menjadi bentuk yang lebih sederhana dan lebih mudah dipahami.
+   * Memperoleh wawasan statistik atau pola dari data yang besar atau kompleks.
+   * Menyajikan data dalam format yang lebih informatif dan terstruktur.
+
+```python 
+import pandas as pd
+
+# Membuat DataFrame contoh
+data = {'Nama': ['Alice', 'Bob', 'Charlie', 'David', 'Emily'],
+        'Usia': [25, 30, 35, 40, 45],
+        'Gaji': [50000, 60000, 70000, 80000, 90000],
+        'Anak': [1, 2, 0, 3, 2]}
+
+df = pd.DataFrame(data)
+
+# Menampilkan DataFrame
+print("DataFrame Awal:")
+print(df)
+print()
+
+# Menggunakan fungsi agg() untuk melakukan beberapa agregasi data sekaligus
+aggregated_data = df.agg({'Usia': ['min', 'max', 'mean'],
+                          'Gaji': 'sum',
+                          'Anak': 'mean'})
+
+# Menampilkan hasil agregasi data
+print("Hasil Agregasi Data:")
+print(aggregated_data)
+```
+
+Agregasi data sangat penting dalam analisis data karena memungkinkan kita untuk menyajikan informasi yang relevan dan bermakna dari dataset yang besar dan kompleks. Dengan menggunakan fungsi agregasi yang tepat, kita dapat mengungkap pola, tren, atau hubungan dalam data yang akan membantu pengambilan keputusan yang lebih baik.
+
+## 4.2.3 Groupby
 Groupby adalah operasi yang umum digunakan dalam analisis data untuk mengelompokkan data berdasarkan nilai tertentu pada satu atau beberapa kolom. Setelah dilakukan pengelompokan, kita dapat menerapkan fungsi agregasi untuk merangkum informasi yang berkaitan dengan kelompok tersebut.
 
 ### Fungsi Agregasi dalam Groupby:
 Setelah kita mengelompokkan data, kita ingin merangkum informasi dalam setiap kelompok. Beberapa fungsi agregasi umum yang dapat digunakan melibatkan perhitungan statistik seperti sum, mean, median, min, max, dan lainnya.
 
-Kapan Kita Menggunakan Groupby?
+### Kapan Kita Menggunakan Groupby?
 * Analisis Berdasarkan Kategori: Groupby sangat berguna ketika kita ingin menganalisis data berdasarkan kategori tertentu. Misalnya, kita dapat mengelompokkan data penjualan berdasarkan kategori produk, kota, atau waktu.
 
 * Segmentasi Pelanggan: Dalam analisis pemasaran, kita sering ingin mengelompokkan pelanggan berdasarkan karakteristik tertentu seperti pembelian total atau frekuensi pembelian. Ini memungkinkan kita mengidentifikasi segmentasi pelanggan untuk strategi pemasaran yang lebih baik.
@@ -57,14 +92,15 @@ for name, group in grouped_df:
      print(group)
      print("\n")
 ```
-### 4.3.2 GroupBy dengan Agregate
+### GroupBy dengan Agregate
 ```python
 # GroupBy berdasarkan kolom 'nama_kolom' dan menghitung rata-rata nilai di setiap grup
 result = df.groupby('nama_kolom').agg({'Value': 'mean'})
 print(result)
 ```
 Fungsi agregasi 'mean' dapat diganti dengan fungsi agregasi lainnya seperti 'sum', 'min', 'max', 'count', dll. sesuai dengan tujuan analisis data yang dilakukan.
-## 4.4 Pivot
+
+## 4.2.4 Pivot
 Pivot table adalah alat analisis yang kuat dalam pengolahan data, terutama digunakan untuk merangkum dan menganalisis informasi dalam dataset tabular. Fungsinya adalah mengorganisir dan menyusun data dalam bentuk tabel yang lebih informatif dan mudah dipahami.
 
 ### Kapan Pivot Table Digunakan?
