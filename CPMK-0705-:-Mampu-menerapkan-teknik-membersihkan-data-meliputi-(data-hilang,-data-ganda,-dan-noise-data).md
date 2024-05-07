@@ -378,12 +378,72 @@ wide_df.head(6)
 # Long format
 long_df.head(6)
 ```
-### Visualisasi Data
+
 ```python
+# Visualisasi Data
 wide_df.plot(
     kind='line', y=['TMAX', 'TMIN', 'TOBS'], x='date', 
     title='Temperature in NYC in October 2018',
     figsize=(15, 5)
 ).set_ylabel('Temperature in Celsius')
 plt.show()
+```
+## 3.4.1 Data Duplikat
+1. Mengidentifikasi data duplikat
+```python
+import pandas as pd
+
+# Membuat dataframe contoh
+data = {
+    'Nama Superhero': ['Iron Man', 'Captain America', 'Thor', 'Hulk', 'Black Widow', 'Iron Man','Captain America'],
+    'Tim': ['Avengers', 'Avengers', 'Avengers', 'Avengers', 'Avengers', 'Avengers','Avengers'],
+    'Kekuatan Utama': ['Teknologi', 'Keterampilan Tempur', 'Kekuatan Dewa', 'Kekuatan Super', 'Keterampilan Mata-mata', 'Teknologi','Keterampilan Tempur'],
+    'Kota Asal': ['New York', 'Brooklyn', 'Asgard', 'Dayton', 'Stalingrad', 'Malibu','Brooklyn']
+}
+
+df2 = pd.DataFrame(data)
+df2
+```
+
+```python
+# Mengidentifikasi data duplikat
+duplikat = df2.duplicated()
+duplikat
+```
+
+2. Menghapus duplikat berdasarkan kolom kunci
+```python
+# Menentukan kolom kunci
+kolom_kunci = ['Nama Superhero']  # Misalnya menggunakan kolom 'Nama' sebagai kolom kunci
+
+# Mengidentifikasi data duplikat berdasarkan kolom kunci
+duplikat = df2.duplicated(subset=kolom_kunci)
+
+# Menghapus baris duplikat berdasarkan kolom kunci
+df_cleaned = df2.drop_duplicates(subset=kolom_kunci)
+
+# Tampilkan DataFrame yang sudah dibersihkan
+print(df_cleaned)
+```
+3. Menghapus duplikat data
+```python
+import pandas as pd
+
+# Membuat dataframe contoh
+data = {'Nama': ['John', 'Jane', 'John', 'Adam', 'Jane'],
+        'Usia': [25, 30, 25, 35, 30],
+        'Kota': ['Jakarta', 'Surabaya', 'Jakarta', 'Bandung', 'Surabaya']}
+df3 = pd.DataFrame(data)
+# cek duplikat
+df3.duplicated()
+```
+
+```python
+# Menghapus data duplikat (menyimpan baris terakhir yang ditemukan)
+df3.drop_duplicates(keep='last')
+```
+
+```python
+# Menghapus data duplikat (menyimpan baris pertama yang ditemukan)
+df.drop_duplicates(keep='first')
 ```
