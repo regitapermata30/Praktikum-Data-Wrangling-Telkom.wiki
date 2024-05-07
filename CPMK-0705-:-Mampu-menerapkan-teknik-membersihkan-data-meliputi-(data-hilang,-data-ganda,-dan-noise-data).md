@@ -389,6 +389,42 @@ wide_df.plot(
 plt.show()
 ```
 ## 3.4.1 Data Duplikat
+Duplikat data merujuk pada kondisi di mana ada beberapa baris dalam dataset yang memiliki nilai yang sama di beberapa atau semua kolomnya. Ini adalah masalah umum dalam analisis data dan dapat memengaruhi hasil analisis jika tidak ditangani dengan benar. Ada beberapa jenis data duplikat yakni :
+
+1. **Duplikat Baris Penuh:** Ini terjadi ketika semua nilai di dua atau lebih baris identik. Dalam kasus ini, seluruh baris dianggap duplikat satu sama lain.
+
+   Contoh:
+   ```
+   Nama    Usia   Kota
+   John    25     New York
+   Alice   30     Los Angeles
+   John    25     New York   (duplikat)
+   ```
+
+2. **Duplikat Berdasarkan Kolom Kunci:** Ini terjadi ketika hanya nilai pada satu atau lebih kolom tertentu yang sama di beberapa baris. Kolom kunci biasanya dipilih sebagai acuan untuk menentukan apakah baris tersebut merupakan duplikat satu sama lain.
+
+   Contoh:
+   ```
+   ID   Nama
+   1    John
+   2    Alice
+   3    John
+   ```
+
+   Jika kolom 'Nama' dianggap sebagai kolom kunci, baris kedua dan ketiga dianggap duplikat.
+
+3. **Duplikat Parsial:** Ini terjadi ketika beberapa nilai dalam satu baris identik dengan beberapa nilai dalam baris lainnya, tetapi tidak semuanya sama.
+
+   Contoh:
+   ```
+   Nama    Usia   Kota
+   John    25     New York
+   Alice   30     Los Angeles
+   John    30     New York   (duplikat parsial)
+   ```
+
+   Di sini, baris kedua dan ketiga dianggap duplikat parsial karena nama dan kota mereka sama, meskipun usia berbeda.
+
 1. Mengidentifikasi data duplikat
 ```python
 import pandas as pd
