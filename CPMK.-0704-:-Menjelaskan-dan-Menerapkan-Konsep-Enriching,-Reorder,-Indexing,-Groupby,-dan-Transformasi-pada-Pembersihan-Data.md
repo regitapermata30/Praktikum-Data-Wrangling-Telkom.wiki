@@ -92,6 +92,25 @@ for name, group in grouped_df:
      print(group)
      print("\n")
 ```
+```python 
+import pandas as pd
+
+# Create a sample DataFrame
+data = {
+    'Region': ['East', 'West', 'East', 'South', 'North', 'West', 'East', 'South'],
+    'Product': ['Apple', 'Banana', 'Apple', 'Banana', 'Apple', 'Banana', 'Apple', 'Banana'],
+    'Sales': [100, 150, 200, 120, 180, 130, 220, 140]
+}
+
+df = pd.DataFrame(data)
+
+```
+```python
+# Group by 'Region' and sum the 'Sales'
+region_sales = df.groupby('Region')['Sales'].sum()
+print(region_sales)
+```
+
 ### GroupBy dengan Agregate
 ```python
 # GroupBy berdasarkan kolom 'nama_kolom' dan menghitung rata-rata nilai di setiap grup
