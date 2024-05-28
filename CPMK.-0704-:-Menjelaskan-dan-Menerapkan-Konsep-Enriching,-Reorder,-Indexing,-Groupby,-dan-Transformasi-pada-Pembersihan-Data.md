@@ -131,6 +131,8 @@ Pivot table adalah alat analisis yang kuat dalam pengolahan data, terutama digun
 
 * Analisis Kategori Silang: Jika kita ingin memahami hubungan antara dua atau lebih kategori, pivot table dapat membantu membuat tabel silang (cross-tabulation). Contohnya, kita dapat membuat pivot table untuk melihat seberapa banyak produk tertentu yang dibeli oleh pelanggan dari berbagai kelompok usia.
 
+Untuk melakukan pivoting dataframe pada Pandas, terdapat dua metode yang dapat digunakan yaitu pivot() dan pivot_table(). Metode `pivot()` digunakan untuk mengubah bentuk data dari baris ke kolom tanpa ada perhitungan tambahan, sedangkan metode `pivot_table()` digunakan untuk mengubah bentuk data dengan melakukan pengelompokan berdasarkan nilai tertentu dari data yang ada.
+
 Contoh Penerapan Pivot Table dalam Python
 
 ### 4.4.1 Pivot with ``pd.pivot``
@@ -155,7 +157,10 @@ data = pd.DataFrame({
 pivot1 = data.pivot(index='murid', columns='pelajaran', values='nilai')
 print('Pivoting with single column measurement:\n', pivot1)
 ```
-### 4.4.2 Pivot with ``pd.melt``
+### 4.4.2 Unpivot with ``pd.melt``
+Untuk melakukan unpivoting dataframe pada Pandas, kita dapat menggunakan metode melt(). Fungsi melt() digunakan untuk unpivoting atau melebur pivot table -> mengubah bentuk data dari kolom ke baris dengan memecah data pada kolom-kolom tertentu menjadi beberapa baris. Dengan demikian, kita dapat melihat data yang tadinya terkonsentrasi menjadi lebih terurai sehingga lebih mudah diproses.
+
+Contoh 4: Unpivoting atau melebur pivot table
 ```python
 import pandas as pd
 # Dataframe
