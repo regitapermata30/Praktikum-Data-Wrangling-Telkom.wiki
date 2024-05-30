@@ -1,14 +1,18 @@
-## 5.1 Normalisasi Data
-Normalisasi adalah teknik untuk mengubah nilai data ke dalam rentang tertentu, biasanya antara 0 dan 1, atau -1 dan 1. Tujuannya adalah untuk memastikan bahwa data memiliki skala yang seragam, terutama jika ada perbedaan yang signifikan dalam skala fitur. 
+# 5.1 Normalisasi Data
+Normalisasi adalah teknik untuk mengubah nilai data ke dalam rentang tertentu, biasanya antara 0 dan 1, atau -1 dan 1. Tujuannya adalah untuk memastikan bahwa data memiliki skala yang seragam, terutama jika ada perbedaan yang signifikan dalam skala fitur. Berikut merupakan rumusnya:
+![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/9f523532-124e-4321-94dc-acf0909572a1)
 
-## 5.2 Standarisasi Data 
-Standarisasi adalah teknik untuk mengubah nilai data sehingga memiliki distribusi dengan rata-rata 0 dan standar deviasi 1. Teknik ini penting jika data memiliki berbagai skala dan variabel dengan varians yang sangat berbeda.
+# 5.2 Standarisasi Data 
+Standarisasi adalah teknik untuk mengubah nilai data sehingga memiliki distribusi dengan rata-rata 0 dan standar deviasi 1. Teknik ini penting jika data memiliki berbagai skala dan variabel dengan varians yang sangat berbeda. Berikut merupakan rumusnya:
+
+![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/a8e03a90-7bd1-44fc-aab2-586b9a0c8737)
+
 
 ![d7is2b4g](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/160235710/b87963e9-aab0-467d-aa25-9ccddab2c8db)
 
 ## 5.3 Metode Normalisasi dan Standarisasi
 
-#### 1. Min Max Normalization
+### 1. Min Max Normalization
 Min-Max Normalization, juga dikenal sebagai Feature Scaling, adalah teknik yang digunakan untuk merubah skala nilai dalam suatu fitur sehingga berada dalam rentang yang telah ditentukan, biasanya antara 0 dan 1. Tujuannya adalah untuk menghilangkan perbedaan skala antar variabel, memastikan bahwa setiap variabel memberikan kontribusi seimbang terhadap analisis atau pemodelan yang dilakukan, terutama jika metode atau algoritma yang digunakan sensitif terhadap skala variabel.
 
 ```python
@@ -31,7 +35,7 @@ print(data_normalized)
 ```
 Dengan menggunakan Min-Max Normalization, kita dapat memastikan bahwa data memiliki rentang yang seragam, membuatnya lebih mudah untuk dibandingkan dan digunakan dalam berbagai analisis atau pemodelan.
 
-#### 2. Z-Score Transformation
+### 2. Z-Score Transformation
 Z-Score Transformation adalah teknik statistik yang digunakan untuk menstandarisasi data dengan mengubah setiap nilai dalam dataset sehingga memiliki rata-rata 0 dan standar deviasi 1. Ini dilakukan dengan mengurangkan nilai setiap observasi dari rata-rata seluruh dataset dan kemudian membaginya dengan standar deviasi. Hasilnya adalah distribusi data yang terpusat di sekitar nol, dengan sebaran yang diukur dalam satuan standar deviasi.
 
 ```python
@@ -50,7 +54,7 @@ print("Z-Score Transformed Data:", data_zscore)
 ```
 Z-Score Transformation berguna ketika kita ingin membandingkan atau menggabungkan data yang memiliki skala atau unit yang berbeda. Ini memudahkan interpretasi dan analisis data dengan menghilangkan perbedaan skala yang tidak relevan.
 
-#### 3. Box-Cox Transformation
+### 3. Box-Cox Transformation
 Box-Cox Transformation adalah metode statistik yang digunakan untuk mengubah distribusi data menjadi lebih mendekati distribusi normal. Metode ini mengandalkan parameter λ (lambda) yang dapat memvariasikan transformasi yang diterapkan pada data.
 
 ```python
