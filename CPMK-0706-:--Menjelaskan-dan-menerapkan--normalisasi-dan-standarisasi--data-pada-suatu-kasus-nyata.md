@@ -1,12 +1,8 @@
 # 5.1 Normalisasi Data
-Normalisasi adalah teknik untuk mengubah nilai data ke dalam rentang tertentu, biasanya antara 0 dan 1, atau -1 dan 1. Tujuannya adalah untuk memastikan bahwa data memiliki skala yang seragam, terutama jika ada perbedaan yang signifikan dalam skala fitur. Berikut merupakan rumusnya:
-![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/9f523532-124e-4321-94dc-acf0909572a1)
+Normalisasi adalah teknik untuk mengubah nilai data ke dalam rentang tertentu, biasanya antara 0 dan 1, atau -1 dan 1. Tujuannya adalah untuk memastikan bahwa data memiliki skala yang seragam, terutama jika ada perbedaan yang signifikan dalam skala fitur.
 
 # 5.2 Standarisasi Data 
-Standarisasi adalah teknik untuk mengubah nilai data sehingga memiliki distribusi dengan rata-rata 0 dan standar deviasi 1. Teknik ini penting jika data memiliki berbagai skala dan variabel dengan varians yang sangat berbeda. Berikut merupakan rumusnya:
-
-![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/a8e03a90-7bd1-44fc-aab2-586b9a0c8737)
-
+Standarisasi adalah teknik untuk mengubah nilai data sehingga memiliki distribusi dengan rata-rata 0 dan standar deviasi 1. Teknik ini penting jika data memiliki berbagai skala dan variabel dengan varians yang sangat berbeda. 
 
 ![d7is2b4g](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/160235710/b87963e9-aab0-467d-aa25-9ccddab2c8db)
 
@@ -14,6 +10,8 @@ Standarisasi adalah teknik untuk mengubah nilai data sehingga memiliki distribus
 
 ### 1. Min Max Normalization
 Min-Max Normalization, juga dikenal sebagai Feature Scaling, adalah teknik yang digunakan untuk merubah skala nilai dalam suatu fitur sehingga berada dalam rentang yang telah ditentukan, biasanya antara 0 dan 1. Tujuannya adalah untuk menghilangkan perbedaan skala antar variabel, memastikan bahwa setiap variabel memberikan kontribusi seimbang terhadap analisis atau pemodelan yang dilakukan, terutama jika metode atau algoritma yang digunakan sensitif terhadap skala variabel.
+
+![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/9f523532-124e-4321-94dc-acf0909572a1)
 
 ```python
 from sklearn.preprocessing import MinMaxScaler
@@ -37,6 +35,8 @@ Dengan menggunakan Min-Max Normalization, kita dapat memastikan bahwa data memil
 
 ### 2. Z-Score Transformation
 Z-Score Transformation adalah teknik statistik yang digunakan untuk menstandarisasi data dengan mengubah setiap nilai dalam dataset sehingga memiliki rata-rata 0 dan standar deviasi 1. Ini dilakukan dengan mengurangkan nilai setiap observasi dari rata-rata seluruh dataset dan kemudian membaginya dengan standar deviasi. Hasilnya adalah distribusi data yang terpusat di sekitar nol, dengan sebaran yang diukur dalam satuan standar deviasi.
+
+![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/a8e03a90-7bd1-44fc-aab2-586b9a0c8737)
 
 ```python
 import numpy as np
@@ -98,7 +98,7 @@ print(f"Lambda value used for Transformation: {fitted_lambda}")
 ```
 Melalui Box-Cox Transformation, kita dapat meningkatkan normalitas data, seperti yang tercermin dalam perbandingan histogram sebelum dan sesudah transformasi. Transformasi ini berguna terutama ketika data awalnya tidak terdistribusi normal, dan kita ingin memenuhi asumsi normalitas untuk metode statistik tertentu.
 
-#### 4. Uji normalitas data
+### 4. Uji normalitas data
 Uji normalitas adalah teknik statistik yang digunakan untuk menentukan sejauh mana data mengikuti distribusi normal atau Gaussian. Dalam konteks pengolahan data, uji normalitas sering digunakan untuk memastikan bahwa data memenuhi asumsi distribusi normal sebelum menerapkan teknik analisis atau model tertentu yang memerlukan asumsi tersebut.
 
 ```python
