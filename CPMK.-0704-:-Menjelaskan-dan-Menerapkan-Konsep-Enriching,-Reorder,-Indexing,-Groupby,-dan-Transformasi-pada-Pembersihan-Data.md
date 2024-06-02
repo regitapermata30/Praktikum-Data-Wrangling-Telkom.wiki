@@ -2,7 +2,32 @@
 Enrinching data merupakan proses untuk meningkatkan atau memeperbaiki data mentah/ raw data yang sudah ada. Salah satu metodenya yaitu penggabungan data menjadi satu kesatuan agar dapat menjadi acuan keperluan bisnis.
 **How to Enrich?**
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/54e7721c-6547-4eed-b524-7b79c268ab7f)
-### 4.1.1 Merging DataFrame
+### 4.1.1 Penggabungan DataFrame
+#### Concat
+Concatenation (Penggabungan) adalah metode penggabungan DataFrame yang paling sederhana. Pada dasarnya, metode ini menyatukan DataFrame secara berdampingan atau vertical. Kita dapat menggunakan method concat dari library pandas untuk melakukannya. Namun, perlu diperhatikan bahwa DataFrame yang akan digabungkan harus memiliki kolom yang sama.
+ 
+![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/b11ba0d6-228b-4166-aff7-4b346a80a96d)
+
+Contoh penggabungan dua dataframe menggunakan concat():
+pd.concat([dataFrame1, dataFrame2], axis=1)
+
+#### Merge
+Merge adalah metode penggabungan DataFrame yang lebih kompleks dan sering digunakan dalam analisis data. Metode ini memungkinkan kita untuk menggabungkan DataFrame berdasarkan nilai pada kolom tertentu. Sehingga kita dapat menggabungkan DataFrame yang memiliki kolom yang berbeda namun terhubung oleh satu kolom yang sama.
+
+Berikut adalah beberapa contoh penggabungan DataFrames menggunakan fungsi merge:
+Contoh 1: Menggabungkan dua dataframe berdasarkan kolom kunci
+merged_df = df1.merge(df2, on='key_column')
+Contoh 2: Menggabungkan dua dataframe dengan inner join
+merged_df = df1.merge(df2, how='inner', on='key_column')
+Contoh 3: Menggabungkan dua dataframe dengan left join
+merged_df = df1.merge(df2, how='left', on='key_column')
+Contoh 4: Menggabungkan dua dataframe dengan right join
+merged_df = df1.merge(df2, how='right', on='key_column')
+Contoh 5: Menggabungkan dua dataframe dengan outer join
+merged_df = df1.merge(df2, how='outer', on='key_column')
+
+NB. fungsi merge() digunakan dari library pandas untuk menggabungkan dataframe -> Argumen `on='key_column'` digunakan untuk menentukan kolom kunci yang akan digunakan sebagai basis penggabungan. Argumen `how` digunakan untuk menentukan jenis penggabungan (inner, left, right, atau outer join).
+
 ```python
 # Read data
 import pandas as pd
