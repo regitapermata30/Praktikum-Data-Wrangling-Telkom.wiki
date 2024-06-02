@@ -9,12 +9,14 @@ Concatenation (Penggabungan) adalah metode penggabungan DataFrame yang paling se
 ![image](https://github.com/regitapermata30/Praktikum-Data-Wrangling-Telkom/assets/123433139/b11ba0d6-228b-4166-aff7-4b346a80a96d)
 
 Contoh penggabungan dua dataframe menggunakan concat():
+```python
 pd.concat([dataFrame1, dataFrame2], axis=1)
-
+```
 #### Merge
 Merge adalah metode penggabungan DataFrame yang lebih kompleks dan sering digunakan dalam analisis data. Metode ini memungkinkan kita untuk menggabungkan DataFrame berdasarkan nilai pada kolom tertentu. Sehingga kita dapat menggabungkan DataFrame yang memiliki kolom yang berbeda namun terhubung oleh satu kolom yang sama.
 
 Berikut adalah beberapa contoh penggabungan DataFrames menggunakan fungsi merge:
+```python
 Contoh 1: Menggabungkan dua dataframe berdasarkan kolom kunci
 merged_df = df1.merge(df2, on='key_column')
 Contoh 2: Menggabungkan dua dataframe dengan inner join
@@ -25,6 +27,7 @@ Contoh 4: Menggabungkan dua dataframe dengan right join
 merged_df = df1.merge(df2, how='right', on='key_column')
 Contoh 5: Menggabungkan dua dataframe dengan outer join
 merged_df = df1.merge(df2, how='outer', on='key_column')
+```
 
 NB. fungsi merge() digunakan dari library pandas untuk menggabungkan dataframe -> Argumen `on='key_column'` digunakan untuk menentukan kolom kunci yang akan digunakan sebagai basis penggabungan. Argumen `how` digunakan untuk menentukan jenis penggabungan (inner, left, right, atau outer join).
 
